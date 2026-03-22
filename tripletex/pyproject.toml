@@ -1,0 +1,28 @@
+[project]
+name = "tripletex-agent"
+version = "0.1.0"
+description = "NM i AI 2026 — Tripletex accounting AI agent"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.34",
+    "agno>=1.0",
+    "typer>=0.15",
+    "requests>=2.32",
+    "pymupdf>=1.25",
+    "openai>=1.0",
+    "google-genai>=1.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "httpx>=0.28"]
+
+[project.scripts]
+tripletex = "cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cli"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
